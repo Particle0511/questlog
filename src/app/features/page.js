@@ -31,7 +31,7 @@ export default function FeaturesPage() {
       subtitle: "A LIVING MUSEUM",
       desc: "Every game conquered, every boss defeated, mapped chronologically. Watch your gaming life unfold in a beautiful, infinitely scrolling timeline.",
       img: "/images/timeline.jpg", 
-      color: "#0df904", // Neon Green
+      color: "#0df904", 
       tag: "CORE",
     },
     {
@@ -40,7 +40,7 @@ export default function FeaturesPage() {
       subtitle: "DON'T JUST TRACK. FEEL.",
       desc: "Forget boring spreadsheets. Log exactly how a game made you feel. Capture the shock of a plot twist and the adrenaline of a clutch victory.",
       img: "/images/vault.jpg", 
-      color: "#cba6f7", // Purple
+      color: "#cba6f7", 
       tag: "JOURNAL",
     },
     {
@@ -49,7 +49,7 @@ export default function FeaturesPage() {
       subtitle: "FOLLOW THE LEGENDS",
       desc: "Build your personal roster of favorite pro players and organizations. Keep the hype of the grand finals alive in your personal vault.",
       img: "/images/esports.jpg", 
-      color: "#4a90e2", // Blue
+      color: "#4a90e2", 
       tag: "COMPETITIVE",
     },
     {
@@ -58,11 +58,10 @@ export default function FeaturesPage() {
       subtitle: "YOUR LEGACY",
       desc: "At the end of every year, Questlog analyzes your stats and generates a breathtaking, cinematic story mode of your gaming achievements.",
       img: "/images/wrapped.jpg", 
-      color: "#ffd700", // Gold
+      color: "#ffd700", 
       tag: "STATS",
     }
   ];
-
 
   const extraFeatures = [
     {
@@ -104,9 +103,9 @@ export default function FeaturesPage() {
   ];
 
   return (
-    <div className="relative w-screen bg-black font-satoshi overflow-x-hidden selection:bg-[#cba6f7] selection:text-black">
+ 
+    <div className="relative w-full bg-black font-satoshi selection:bg-[#cba6f7] selection:text-black">
       
-     
       <div className="fixed inset-0 z-0 w-full h-full pointer-events-none">
         <video 
           className="absolute inset-0 w-full h-full object-cover opacity-30" 
@@ -116,7 +115,6 @@ export default function FeaturesPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/90 to-[#050505] z-10"></div>
       </div>
 
-      
       <motion.div 
         className="fixed top-0 left-0 w-full h-24 z-50 pointer-events-none flex justify-center"
         initial={{ y: 0 }}
@@ -142,7 +140,6 @@ export default function FeaturesPage() {
         </Link>
       </motion.div>
 
-     
       <div className="relative z-20 w-full h-screen flex flex-col justify-center items-center text-center px-4">
         <motion.p 
           initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }}
@@ -160,7 +157,6 @@ export default function FeaturesPage() {
           <span className="text-[#ff4d4d] drop-shadow-[0_0_30px_rgba(255,77,77,0.7)]">ARSENAL</span>
         </motion.h1>
 
-       
         <motion.div 
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }}
           className="absolute bottom-12 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 text-white/50"
@@ -170,10 +166,7 @@ export default function FeaturesPage() {
         </motion.div>
       </div>
 
-     
       <main className="relative z-20 w-full max-w-7xl mx-auto pb-32 pt-20 px-6">
-        
-        {/* Central Vertical Line */}
         <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-white/10 transform -translate-x-1/2 hidden md:block z-0"></div>
 
         {features.map((feature, index) => {
@@ -204,19 +197,16 @@ export default function FeaturesPage() {
               className={`relative flex w-full mb-32 md:mb-48 ${isLeft ? 'justify-start' : 'justify-end'} items-center`}
             >
               
-              
               <motion.div 
                 variants={nodeVariants}
                 className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-5 h-5 rounded-full border-2 z-30"
               />
 
-              
               <motion.div 
                 variants={branchVariants}
                 className={`hidden md:block absolute h-[2px] top-1/2 transform -translate-y-1/2 w-[5%] z-20 ${isLeft ? 'right-1/2' : 'left-1/2'}`}
               />
 
-              
               <div className={`w-full md:w-[45%] z-30 perspective-1000 ${isLeft ? 'order-1' : 'order-2'}`}>
                 <div 
                   className="bg-[#0a0a0a]/80 backdrop-blur-xl border-2 rounded-[2rem] p-6 md:p-8 flex flex-col shadow-2xl transition-transform duration-500 hover:-translate-y-2 hover:scale-[1.02]"
@@ -244,13 +234,16 @@ export default function FeaturesPage() {
                 </div>
               </div>
 
-             
+              
               <motion.div 
-                className={`hidden md:flex w-[45%] absolute top-1/2 transform -translate-y-1/2 items-center justify-center pointer-events-none opacity-20 z-10 ${isLeft ? 'right-0' : 'left-0'}`}
+                className={`hidden md:flex w-[45%] absolute top-1/2 transform -translate-y-1/2 items-center justify-center pointer-events-none z-10 ${isLeft ? 'right-0' : 'left-0'}`}
               >
                 <span 
-                  className="text-[15rem] lg:text-[20rem] font-transformers text-transparent leading-none" 
-                  style={{ WebkitTextStroke: `3px ${feature.color}` }}
+                  className="text-[15rem] lg:text-[20rem] font-transformers text-transparent leading-none opacity-40" 
+                  style={{ 
+                    WebkitTextStroke: `1px ${feature.color}`,
+                    filter: `drop-shadow(0 0 15px ${feature.color})`
+                  }}
                 >
                   0{index + 1}
                 </span>
@@ -261,7 +254,6 @@ export default function FeaturesPage() {
         })}
       </main>
 
-     
       <motion.div 
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -291,7 +283,6 @@ export default function FeaturesPage() {
         </div>
       </motion.div>
 
-     
       <motion.div 
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}

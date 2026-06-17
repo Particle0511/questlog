@@ -16,7 +16,6 @@ export default function GameDetailPage() {
   const [avatarId, setAvatarId] = useState(1);
   const [userRating, setUserRating] = useState(0);
   
-
   const [hoursLogged, setHoursLogged] = useState(0);
   const [isEditingHours, setIsEditingHours] = useState(false);
   
@@ -60,7 +59,8 @@ export default function GameDetailPage() {
       if (status === "loading" || status === "unauthenticated") return;
 
       try {
-        const res = await fetch(`/api/games/${gameId}`);
+        // BUG FIX: Disabled client-side caching so ratings always load fresh
+        const res = await fetch(`/api/games/${gameId}`, { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           setGame(data);
@@ -72,7 +72,6 @@ export default function GameDetailPage() {
             : "Not in Library";
           setLibraryStatus(formattedStatus);
           
-         
           const parsedHours = parseInt(data.playtime) || 0;
           setHoursLogged(parsedHours);
           
@@ -117,7 +116,6 @@ export default function GameDetailPage() {
   const handleSaveHours = async () => {
     setIsEditingHours(false);
     setGame(prev => ({ ...prev, playtime: `${hoursLogged}h 00m` }));
-    
     
     if (libraryStatus !== "Not in Library") {
       try {

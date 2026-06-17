@@ -3,6 +3,9 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "../../../../lib/auth";
 import { db } from "../../../../lib/db";
 
+
+export const dynamic = "force-dynamic";
+
 export async function GET(request, { params }) {
   try {
     const session = await getServerSession(authOptions);
@@ -37,7 +40,6 @@ export async function GET(request, { params }) {
       
       status: libraryEntry?.status || "Not in Library",
       playtime: libraryEntry?.hoursLogged ? `${libraryEntry.hoursLogged}h 00m` : "0h 00m",
-      
       
       memoryId: memoryEntry?.id || null,
       memoryText: memoryEntry?.memoryText || "",

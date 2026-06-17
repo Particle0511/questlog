@@ -2,7 +2,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
 
-
 const transformersFont = localFont({
   src: "./fonts/transformers.ttf",
   variable: "--font-transformers",
@@ -27,7 +26,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${transformersFont.variable} ${satoshiFont.variable} font-satoshi bg-black text-white antialiased`}>
+      
+      <body className={`${transformersFont.variable} ${satoshiFont.variable} font-satoshi bg-black text-white antialiased overflow-x-hidden w-full`}>
         <AuthProvider>
           {children}
         </AuthProvider>

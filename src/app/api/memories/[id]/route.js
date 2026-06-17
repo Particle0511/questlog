@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/lib/auth"; // FIXED PATH
-import { db } from "@/lib/db"; // FIXED PATH
+import { authOptions } from "@/lib/auth"; 
+import { db } from "@/lib/db"; 
+import { revalidatePath } from "next/cache";
 
 export async function GET(request, { params }) {
   try {
@@ -29,13 +30,11 @@ export async function PATCH(request, { params }) {
     const { id: gameId } = await params;
     const body = await request.json();
 
-    //  Check if the user already has a memory for this game
     let memory = await db.memory.findFirst({
       where: { userId: session.user.id, gameId: gameId }
     });
 
     if (memory) {
-      //  Update the existing memory
       memory = await db.memory.update({
         where: { id: memory.id },
         data: {
@@ -46,7 +45,6 @@ export async function PATCH(request, { params }) {
         }
       });
     } else {
-      //  Create a brand new memory
       memory = await db.memory.create({
         data: {
           userId: session.user.id,
@@ -59,6 +57,9 @@ export async function PATCH(request, { params }) {
         }
       });
     }
+
+   
+    revalidatePath(`/game/${gameId}`);
 
     return NextResponse.json(memory);
   } catch (error) {

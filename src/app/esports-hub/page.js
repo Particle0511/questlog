@@ -175,16 +175,33 @@ export default function EsportsHubPage() {
     setIsTeamModalOpen(false); setNewTeamInitial(""); setNewTeamColor("text-[#cba6f7]"); setTeamSuggestions([]);
   };
 
+ 
   const getMemoryImage = (memory) => {
-    const searchString = (memory.title + " " + memory.quote).toLowerCase();
-    for (const player of KNOWN_PLAYERS) {
-      if (searchString.includes(player.name.toLowerCase())) return `/images/players/${player.file}`;
+   
+    if (memory.character && memory.character !== "N/A") {
+      const exactTag = memory.character.toLowerCase();
+      
+      const explicitPlayer = KNOWN_PLAYERS.find(p => p.name.toLowerCase() === exactTag);
+      if (explicitPlayer) return `/images/players/${explicitPlayer.file}`;
+      
+      const explicitTeam = KNOWN_TEAMS.find(t => t.name.toLowerCase() === exactTag || t.initial.toLowerCase() === exactTag);
+      if (explicitTeam) return `/images/teams/${explicitTeam.file}`;
     }
+
+   
+    const safeSearchString = ` ${memory.title} ${memory.quote} `.toLowerCase().replace(/[^\w\s]/g, ' '); 
+    
+    for (const player of KNOWN_PLAYERS) {
+      if (safeSearchString.includes(` ${player.name.toLowerCase()} `)) return `/images/players/${player.file}`;
+    }
+    
     for (const team of KNOWN_TEAMS) {
-      if (searchString.includes(team.name.toLowerCase()) || searchString.includes(team.initial.toLowerCase())) {
+      if (safeSearchString.includes(` ${team.name.toLowerCase()} `) || 
+          safeSearchString.includes(` ${team.initial.toLowerCase()} `)) {
         return `/images/teams/${team.file}`;
       }
     }
+    
     return memory.image; 
   };
 

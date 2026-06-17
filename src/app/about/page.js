@@ -29,26 +29,26 @@ export default function AboutPage() {
       title: "THE EXPLORER",
       subtitle: "The Weekend Warrior",
       desc: "For those who game to escape. Log the breathtaking worlds you discover, the lore you uncover, and the characters that felt like friends.",
-      color: "#0df904" // Green
+      color: "#0df904" 
     },
     {
       title: "THE COMPLETIONIST",
       subtitle: "The Platinum Hunter",
       desc: "For those who leave no stone unturned. Track your 100% runs, your hardest boss fights, and immortalize the grind it took to get there.",
-      color: "#ffd700" // Gold
+      color: "#ffd700" 
     },
     {
       title: "THE COMPETITOR",
       subtitle: "The Ranked Grinder",
       desc: "For those who thrive in the arena. Chronicle your climb through the ranks, your clutchest moments, and your favorite esports titans.",
-      color: "#ff4d4d" // Red
+      color: "#ff4d4d" 
     }
   ];
 
   return (
-    <div className="relative w-screen min-h-screen bg-black font-satoshi overflow-x-hidden selection:bg-[#0df904] selection:text-black">
-      
     
+    <div className="relative w-full min-h-screen bg-black font-satoshi selection:bg-[#0df904] selection:text-black">
+      
       <div className="fixed inset-0 z-0 w-full h-full pointer-events-none">
         <video 
           className="absolute inset-0 w-full h-full object-cover opacity-30" 
@@ -58,7 +58,6 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/90 to-[#050505] z-10"></div>
       </div>
 
-    
       <motion.div 
         className="fixed top-0 left-0 w-full h-24 z-50 pointer-events-none flex justify-center"
         initial={{ y: 0 }}
@@ -84,7 +83,6 @@ export default function AboutPage() {
         </Link>
       </motion.div>
 
-    
       <div className="relative z-20 w-full h-[85vh] flex flex-col justify-center items-center text-center px-4">
         <motion.p 
           initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }}
@@ -102,7 +100,6 @@ export default function AboutPage() {
           <span className="text-white">STORY</span>
         </motion.h1>
 
-  
         <motion.div 
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }}
           className="absolute bottom-12 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 text-white/50"
@@ -112,13 +109,11 @@ export default function AboutPage() {
         </motion.div>
       </div>
 
-    
       <main className="relative z-20 w-full max-w-7xl mx-auto px-6 pb-32">
         <motion.div 
           initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, margin: "-20%" }} transition={{ duration: 0.8 }}
           className="flex flex-col md:flex-row items-center gap-12 md:gap-24 mb-32 md:mb-48"
         >
-          
           <div className="w-full md:w-1/2 relative group">
             <div className="absolute -inset-1 bg-gradient-to-r from-gray-800 to-gray-900 rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-1000"></div>
             <div className="relative aspect-square md:aspect-[4/5] rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
@@ -127,7 +122,6 @@ export default function AboutPage() {
             </div>
           </div>
 
-         
           <div className="w-full md:w-1/2 flex flex-col justify-center">
             <h2 className="font-transformers text-4xl md:text-5xl text-white tracking-widest mb-6 leading-tight">
               WHEN THE SCREEN <br/><span className="text-gray-500">GOES BLACK.</span>
@@ -146,12 +140,10 @@ export default function AboutPage() {
           </div>
         </motion.div>
 
-       
         <motion.div 
           initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, margin: "-20%" }} transition={{ duration: 0.8 }}
           className="flex flex-col md:flex-row-reverse items-center gap-12 md:gap-24 mb-32 md:mb-48"
         >
-          
           <div className="w-full md:w-1/2 relative group">
             <div className="absolute -inset-1 bg-gradient-to-r from-[#0df904] to-[#0bc004] rounded-3xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
             <div className="relative aspect-square md:aspect-[4/5] rounded-3xl overflow-hidden border border-[#0df904]/30 shadow-2xl">
@@ -160,7 +152,6 @@ export default function AboutPage() {
             </div>
           </div>
 
-          
           <div className="w-full md:w-1/2 flex flex-col justify-center md:text-right">
             <h2 className="font-transformers text-4xl md:text-5xl text-white tracking-widest mb-6 leading-tight">
               FORGING A <br/><span className="text-[#0df904] drop-shadow-[0_0_15px_rgba(13,249,4,0.5)]">SANCTUARY.</span>
@@ -179,7 +170,6 @@ export default function AboutPage() {
           </div>
         </motion.div>
 
-       
         <motion.div 
           initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, margin: "-10%" }} transition={{ duration: 0.8 }}
           className="w-full text-center"
@@ -215,7 +205,6 @@ export default function AboutPage() {
         </motion.div>
       </main>
 
-      
       <motion.div 
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}

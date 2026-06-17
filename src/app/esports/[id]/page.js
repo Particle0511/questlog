@@ -33,21 +33,15 @@ export default function EsportsDetailPage() {
         const res = await fetch("/api/esports");
         if (res.ok) {
           const data = await res.json();
-          // Find the specific memory requested
+         
           const targetMemory = (data.memories || []).find(m => m.id === memoryId);
           
           if (targetMemory) {
-            // Need to fetch full memory details because the hub API limits returned text
-            const fullMemoryRes = await fetch(`/api/games/${targetMemory.gameId || targetMemory.id}`);
-            const fullData = await fullMemoryRes.json();
-            
+           
             setMemory({
               ...targetMemory,
-              fullQuote: fullData.memoryText,
-              journey: fullData.journey,
-              achievements: fullData.achievements,
-              screenshots: fullData.screenshots,
-              character: fullData.character || "N/A"
+              fullQuote: targetMemory.quote,
+              character: targetMemory.character || "General Viewer"
             });
           }
         }

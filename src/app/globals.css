@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Prevents images/videos from having weird drag behaviors */
+img, video {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+nextjs-portal,
+[data-nextjs-toast],
+[data-nextjs-dev-indicator-container],
+#nextjs-dev-indicator,
+.nextjs-dev-indicator {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
